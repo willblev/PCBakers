@@ -26,11 +26,17 @@
 				<img src="{{ site.baseurl }}{{ site.data.company_details.logo_image }}" width="180" alt="logo">
 			</a>
 			<div>
-				<a href="https://willblev-github-io.translate.goog/PCBakers/about/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en&_x_tr_pto=wapp">
+				<a href="https://willblev-github-io.translate.goog/PCBakers{{ page.url }}?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en&_x_tr_pto=wapp">
 					<img src="{{ site.baseurl }}/images/ESP-flag.png" width="30" alt="Español"></a>
-				<a href="https://willblev-github-io.translate.goog/PCBakers/about/?_x_tr_sl=en&_x_tr_tl=ca&_x_tr_hl=en&_x_tr_pto=wapp">
+				<a href="https://willblev-github-io.translate.goog/PCBakers{{ page.url }}?_x_tr_sl=en&_x_tr_tl=ca&_x_tr_hl=en&_x_tr_pto=wapp">
 					<img src="{{ site.baseurl }}/images/CAT-flag.png" width="30" alt="Català"></a>
 			</div>
+			<!-- On a translated page, Google wraps these links (translate.google.com/website?...&u=original-link) and then can't open them. This puts the original links back. -->
+			<script>
+				document.querySelectorAll('header div a').forEach(function(link) {
+					link.href = new URL(link.href).searchParams.get('u') || link.href;
+				});
+			</script>
 
 		</header>
 			
